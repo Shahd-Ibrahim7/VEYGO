@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@theme{--color-bg:#141414;--color-panel:#252525;--color-surface:#51483B;--color-accent:#C9A96E;--color-ink:#F4F0E8;--font-sans:'Montserrat',ui-sans-serif,sans-serif}
+@layer base{body{@apply bg-bg text-ink font-sans antialiased}:focus-visible{@apply outline-2 outline-accent}}
+@layer components{
+.wrap{@apply mx-auto max-w-7xl px-4 sm:px-6}
+.btn{@apply inline-flex items-center justify-center gap-2 rounded-full border border-accent px-5 py-2.5 text-sm font-semibold transition hover:bg-accent hover:text-bg cursor-pointer disabled:opacity-50}
+.btn-gold{@apply bg-accent text-bg hover:brightness-110}
+.card{@apply rounded-2xl border border-surface/60 bg-panel p-5}
+.field{@apply mt-1 w-full rounded-xl border border-surface bg-bg px-3 py-2.5 text-sm [color-scheme:dark] focus:border-accent user-invalid:border-red-400}
+}
