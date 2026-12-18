@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\EmployeeController;
 use App\Http\Controllers\Admin\OfficeController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\HandoverController;
@@ -45,7 +46,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         if (in_array($section, ['cars','offices','customers','employees','payments'])) continue; // registered below
         $route = match ($section) {
             'dashboard' => Route::get('/', [AdminController::class, 'dashboard']),
-            'reports' => Route::view('/reports', 'admin.reports'),
+            'reports' => Route::get('/reports', [ReportController::class, 'index']),
             'handover' => Route::get('/handover', [HandoverController::class, 'index']),
             default => Route::get("/$section", [AdminController::class, $section]),
         };
@@ -106,3 +107,5 @@ Route::prefix('admin')->name('admin.')->group(function () use ($sections) {
         });
     }
 });
+
+Route::get('/admin/reports/export', [ReportController::class, 'export'])->middleware('role:'.implode(',', Employee::ACCESS['reports']))->name('admin.reports.export');
